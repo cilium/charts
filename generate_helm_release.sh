@@ -6,13 +6,14 @@ shopt -s expand_aliases
 DOCKER=${DOCKER:-docker}
 ORG=${ORG:-cilium}
 RESET_BRANCH=${RESET_BRANCH:-1}
+HELM_VERSION=4.3.2@sha256:a3b9d617c0c30a6c488cebb429c4ba83995a26dc2184599af5fd408a361b2e67
 
 cosign() {
   "${DOCKER}" run --rm ghcr.io/sigstore/cosign/cosign:v3.0.2 "$@"
 }
 
 helm() {
-  "${DOCKER}" run --user "$(id -u):$(id -g)" --rm -v "$(pwd)":/apps alpine/helm:3.12.0 "$@"
+  "${DOCKER}" run --user "$(id -u):$(id -g)" --rm -v "$(pwd)":/apps "docker.io/alpine/helm:$HELM_VERSION" "$@"
 }
 
 jq () {
