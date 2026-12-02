@@ -67,6 +67,16 @@ jobs:
             fi
           fi
 
+      - name: Generate Helm chart
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          RESET_BRANCH: 0  # Use the PR copy of generate_helm_release.sh
+          VERSION: ${{ steps.vars.outputs.chartVersion }}
+        run: |
+          git config user.name "Cilium Release Bot"
+          git config user.email "noreply@cilium.io"
+          ./generate_helm_release.sh cilium "v$VERSION"
+
       - name: Validate Helm chart
         if: ${{ steps.vars.outputs.chartPath != '' }}
         run: |
