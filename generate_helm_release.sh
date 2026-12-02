@@ -5,6 +5,7 @@ shopt -s expand_aliases
 
 DOCKER=${DOCKER:-docker}
 ORG=${ORG:-cilium}
+RESET_BRANCH=${RESET_BRANCH:-1}
 
 cosign() {
   "${DOCKER}" run --rm ghcr.io/sigstore/cosign/cosign:v3.0.2 "$@"
@@ -55,7 +56,7 @@ main() {
 
     remote=$(git remote -v | grep "${ORG}/charts" | awk '{print $1;exit}')
     default_branch=$(symbolic_ref "refs/remotes/${remote}/HEAD" "${remote}")
-    if [ "$(symbolic_ref HEAD "${remote}")" !=  "${default_branch}" ]; then
+    if [ "$RESET_BRANCH" -ne 0 ] && [ "$(symbolic_ref HEAD "${remote}")" !=  "${default_branch}" ]; then
         git stash
         git checkout "$default_branch"
         git fetch "${remote}"
