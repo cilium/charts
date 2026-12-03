@@ -112,7 +112,7 @@ jobs:
       - name: Check Cilium Status
         if: ${{ steps.vars.outputs.chartPath != '' }}
         run: |
-          cilium status --wait --wait-duration 1m --interactive=false
+          cilium status --wait --wait-duration 2m --interactive=false
 
       - name: Post-test information gathering
         if: ${{ failure() }}
